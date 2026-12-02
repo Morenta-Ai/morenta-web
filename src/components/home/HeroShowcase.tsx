@@ -4,16 +4,16 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export default function HeroShowcase() {
   return (
-    <figure>
-      <div className="relative aspect-[5/4] overflow-hidden rounded-card bg-paper-2">
+    <figure className="animate-rise [animation-delay:200ms]">
+      <div className="relative mx-auto aspect-[1/1] w-full max-w-[34rem]">
         <Image
           src="/work/revive/collector-home.webp"
           alt="Revive collector app home screen showing the next pickup and today's totals"
           width={792}
           height={1714}
           priority
-          sizes="(min-width: 1024px) 22vw, 42vw"
-          className="absolute right-[9%] top-[8%] w-[38%] drop-shadow-[0_24px_32px_rgba(14,20,36,0.18)]"
+          sizes="(min-width: 1024px) 20vw, 40vw"
+          className="absolute right-[6%] top-[2%] w-[42%] rotate-[5deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
         />
         <Image
           src="/work/revive/customer-home.webp"
@@ -21,13 +21,13 @@ export default function HeroShowcase() {
           width={716}
           height={1509}
           priority
-          sizes="(min-width: 1024px) 22vw, 42vw"
-          className="absolute left-[12%] top-[18%] w-[37%] drop-shadow-[0_24px_32px_rgba(14,20,36,0.22)]"
+          sizes="(min-width: 1024px) 20vw, 40vw"
+          className="absolute left-[8%] top-[10%] w-[41%] -rotate-[4deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)]"
         />
       </div>
-      <figcaption className="mt-4 flex items-center justify-between gap-4 font-mono text-xs text-mist-2">
+      <figcaption className="mx-auto mt-2 flex max-w-[34rem] items-center justify-between gap-4 border-t border-line pt-4 font-mono text-xs text-fg-subtle">
         <span>Revive: customer and collector apps, built by Morenta</span>
-        <Link href="/work/revive" className="inline-flex shrink-0 items-center gap-1 text-mist hover:text-signal">
+        <Link href="/work/revive" className="inline-flex shrink-0 items-center gap-1 text-fg hover:text-accent-fg">
           Case study
           <ArrowIcon className="size-3.5" />
         </Link>

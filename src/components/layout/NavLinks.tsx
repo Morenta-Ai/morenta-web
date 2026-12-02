@@ -20,7 +20,7 @@ export default function NavLinks({ items }: { items: NavItem[] }) {
               aria-current={active ? "page" : undefined}
               className={cx(
                 "rounded-md px-3 py-2 text-sm transition-colors",
-                active ? "text-mist" : "text-mist-2 hover:text-mist",
+                active ? "text-fg" : "text-fg-muted hover:text-fg",
               )}
             >
               {item.label}

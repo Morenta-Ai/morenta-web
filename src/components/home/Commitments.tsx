@@ -4,7 +4,7 @@ import { commitments } from "@/content/process";
 
 export default function Commitments() {
   return (
-    <section aria-labelledby="commitments-heading" className="bg-paper-2 py-20 lg:py-28">
+    <section aria-labelledby="commitments-heading" className="theme-light border-t border-line bg-raised py-24 text-fg lg:py-32">
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <SectionHeader
           id="commitments-heading"
@@ -17,7 +17,7 @@ export default function Commitments() {
           {commitments.map((commitment) => (
             <li key={commitment.title} className="grid gap-2 border-b border-line-strong py-7 sm:grid-cols-[1fr_1.3fr] sm:gap-8">
               <h3 className="font-display text-xl font-semibold tracking-tight">{commitment.title}</h3>
-              <p className="leading-relaxed text-ink-2">{commitment.description}</p>
+              <p className="leading-relaxed text-fg-muted">{commitment.description}</p>
             </li>
           ))}
         </ul>

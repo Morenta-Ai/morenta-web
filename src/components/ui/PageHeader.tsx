@@ -11,9 +11,10 @@ type PageHeaderProps = {
 
 export default function PageHeader({ label, title, intro, children }: PageHeaderProps) {
   return (
-    <section className="on-night bg-night text-mist">
-      <Container className="pb-16 pt-14 lg:pb-24 lg:pt-20">
-        <SectionHeader as="h1" surface="night" label={label} title={title} intro={intro} className="max-w-4xl" />
+    <section className="spotlight relative overflow-hidden border-b border-line">
+      <div aria-hidden className="dot-grid absolute inset-0" />
+      <Container className="relative pb-16 pt-36 lg:pb-24 lg:pt-44">
+        <SectionHeader as="h1" label={label} title={title} intro={intro} className="max-w-4xl" />
         {children}
       </Container>
     </section>

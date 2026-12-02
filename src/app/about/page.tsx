@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 function TeamCard({ member }: { member: TeamMember }) {
   return (
     <li>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-paper-2">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-line bg-raised">
         {member.photo && (
           <Image
             src={member.photo.src}
@@ -29,7 +29,7 @@ function TeamCard({ member }: { member: TeamMember }) {
         )}
       </div>
       <h3 className="mt-4 text-lg font-semibold tracking-tight">{member.name}</h3>
-      <p className="text-sm text-ink-3">{member.role}</p>
+      <p className="text-sm text-fg-subtle">{member.role}</p>
     </li>
   );
 }
@@ -39,11 +39,11 @@ export default function AboutPage() {
     <>
       <PageHeader label="About" title={about.title} intro={<p>{about.intro}</p>} />
 
-      <Container className="grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
+      <Container className="grid gap-12 py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-32">
         <dl className="self-start border-t border-line">
           {about.facts.map((fact) => (
             <div key={fact.label} className="flex justify-between gap-6 border-b border-line py-4">
-              <dt className="font-mono text-xs text-ink-3">{fact.label}</dt>
+              <dt className="font-mono text-xs text-fg-subtle">{fact.label}</dt>
               <dd className="text-right text-sm">{fact.value}</dd>
             </div>
           ))}
@@ -57,7 +57,7 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      <section aria-labelledby="team-heading" className="pb-20 lg:pb-28">
+      <section aria-labelledby="team-heading" className="pb-24 lg:pb-32">
         <Container>
           <SectionHeader id="team-heading" label="Team" title="The people you will work with" />
           <ul className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">

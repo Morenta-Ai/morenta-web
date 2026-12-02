@@ -1,0 +1,16 @@
+export const technologies = [
+  "Flutter",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "ASP.NET Core",
+  "Node.js",
+  "PostgreSQL",
+  "Python",
+  "Figma",
+  "Claude API",
+  "OpenCV",
+  "ROS 2",
+  "AWS",
+  "Vercel",
+];

@@ -5,35 +5,33 @@ if a rule needs to change.
 
 ## 1. Colour
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `night` | `#0b1120` | Header, hero, footer and dark bands |
-| `night-2` | `#131b2e` | Raised surfaces on night |
-| `night-line` | `#243049` | Rules and borders on night |
-| `mist` | `#f2f0ea` | Text on night (16.5:1) |
-| `mist-2` | `#a6adbd` | Secondary text on night (8.4:1) |
-| `paper` | `#f7f6f2` | Page background |
-| `paper-2` | `#efede6` | Alternate bands and image panels |
-| `line`, `line-strong` | `#e2dfd6`, `#c9c5b9` | Rules and borders on paper |
-| `ink` | `#0e1424` | Text on paper (17:1) |
-| `ink-2` | `#3f4759` | Secondary text on paper (8.6:1) |
-| `ink-3` | `#5f6678` | Metadata on paper (5.3:1) |
-| `signal` | `#ff6a2b` | Primary buttons and small markers only |
-| `signal-ink` | `#b4410f` | Accent text and focus rings on paper (5.2:1) |
+The site is dark by default, on warm graphite rather than navy, with one ember accent. Sections can switch to
+the light palette by adding the `theme-light` class, which redefines the same tokens, so components never
+need to know which background they sit on.
+
+| Token | Dark (default) | Light (`theme-light`) | Use |
+| --- | --- | --- | --- |
+| `canvas` | `#0b0b0c` | `#f3f2ee` | Section background |
+| `raised` | `#151517` | `#ffffff` | Cards, bands and panels |
+| `fg` | `#f2f1ed` (17.4:1) | `#121214` (16.7:1) | Headings and body text |
+| `fg-muted` | `#a7a7ad` (8.2:1) | `#47474d` (8.2:1) | Secondary text |
+| `fg-subtle` | `#7f7f86` (5.0:1) | `#65656c` (5.2:1) | Labels and metadata |
+| `line`, `line-strong` | `#232326`, `#37373c` | `#e1dfd8`, `#c8c5bc` | Rules and borders |
+| `accent-fg` | `#ff8048` (7.9:1) | `#b4410f` (5.1:1) | Accent text and focus rings |
+| `accent` | `#ff6a2b` | `#ff6a2b` | Primary buttons, the logo and small markers |
+| `on-accent` | `#0b0b0c` (6.9:1) | `#0b0b0c` | Text on `accent` |
 
 Why these colours:
 
-- Blue is the colour people most often name as trustworthy (Adobe's 2025 survey put it first, at 54%), and
-  most software companies use it, so a plain blue would not set us apart. We keep the trust cue in a very dark
-  navy (`night`, `ink`) and leave the bright colour to one accent.
-- Purple, indigo and blue-to-purple gradients are the most common tell of AI-generated sites. We do not use
-  them anywhere.
-- Orange sits opposite navy on the colour wheel, so a single orange button stands out on any section. The
-  accent stays rare: primary buttons, the logo and small markers. It is never a background for large areas or
-  body text.
-- The page background is warm off-white rather than pure white, which reads as print and less as a template.
-- Every text pairing passes WCAG AA. Bright `signal` on `paper` is 2.6:1, so on light backgrounds accent
-  text and focus rings use `signal-ink`.
+- The founders preferred a dark, atmospheric look. Graphite keeps that feel without echoing the navy and lime
+  of the Revive apps shown in the case study, so the product screenshots stand out instead of blending in.
+- Blue is the colour people most often name as trustworthy (Adobe's 2025 survey put it first, at 54%), but most
+  software companies already use it. Near-black reads as premium and serious, and black was the second most
+  trusted colour in the same survey.
+- Purple, indigo and blue-to-purple gradients are the most common tell of AI-generated sites. We do not use them.
+- A single warm ember accent stands out on graphite and on the light bands. It stays rare: primary buttons,
+  the logo, small dots and the full stop that ends key headings. It is never a large background.
+- Every text pairing passes WCAG AA, as listed above.
 
 ## 2. Type
 
@@ -44,11 +42,15 @@ Why these colours:
 
 ## 3. Layout
 
-- Every page opens on a `night` band and continues on `paper`. The header and footer are `night`.
+- The header is a floating bar. Every page opens with a dark header section that has a soft static spotlight and
+  a dot grid fading out from the top.
+- Process and commitments sit on an inverted light band in the middle of the home page, which breaks up the
+  dark and gives the page a rhythm.
 - Sections are separated by rules and space, not by wrapping everything in cards. A card is used only when
-  its content is one object (a project, a person).
-- Radius is `rounded-md` for controls and `rounded-card` (8px) for panels. No pill buttons, no 2xl radii.
-- No shadows on UI. The only shadows are on product screenshots, so the phones read as objects.
+  its content is one object (a project, a person, the closing call to action).
+- Radius is `rounded-lg` for controls and `rounded-card` (12px) for panels. No pill buttons.
+- Shadows only on product screenshots, so the phones read as objects. The phones tilt slightly in the hero and
+  on project cards.
 - Order sections by the story: show real work early, then explain how we work, then ask.
 
 ## 4. Imagery
@@ -64,16 +66,18 @@ Why these colours:
 
 ## 6. Motion
 
-- Colour and position transitions on hover only (150 to 200 ms). No fade-in on every section, no floating
-  blobs, no glass blur.
+- The hero rises in once on load, staggered by 80 ms. Nothing else animates on scroll.
+- The technology band scrolls slowly and pauses on hover.
+- Hover states change colour or nudge an arrow (150 to 200 ms). No floating blobs, no glass cards, no fog.
 - Everything respects `prefers-reduced-motion`.
 
 ## What we kept from the reference site
 
-The NexaCode AI portfolio was the starting point for structure: a dark opening, a featured project shown in
-a frame, a process section, an FAQ and a strong closing call to action. We did not take its surface styling
-(glass cards, aurora glows, gradient text, Space Grotesk with Inter, badge pills above the heading), because
-those are the patterns that make sites look generated.
+The NexaCode AI portfolio was the starting point: a dark opening, a floating header, a giant ghosted wordmark,
+a featured project in a frame, a scrolling technology band, a process section, an FAQ and a strong closing call
+to action. We did not take its surface styling (glass cards, drifting aurora glows, gradient text, Space
+Grotesk with Inter, badge pills above the heading, pill buttons, monochrome palette), because those are the
+patterns that make sites look generated, and because Morenta needs its own look.
 
 ## Sources
 

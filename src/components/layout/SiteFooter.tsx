@@ -14,11 +14,11 @@ const companyLinks = [
 function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h2 className="font-mono text-xs text-mist-2">{title}</h2>
+      <h2 className="font-mono text-xs text-fg-subtle">{title}</h2>
       <ul className="mt-4 space-y-3">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-sm text-mist transition-colors hover:text-signal">
+            <Link href={link.href} className="text-sm text-fg-muted transition-colors hover:text-fg">
               {link.label}
             </Link>
           </li>
@@ -35,20 +35,20 @@ export default function SiteFooter() {
   }));
 
   return (
-    <footer className="on-night bg-night text-mist">
+    <footer className="border-t border-line">
       <Container className="grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo />
-          <p className="mt-5 text-sm leading-relaxed text-mist-2">{site.description}</p>
-          <a href={`mailto:${site.email}`} className="mt-6 inline-block text-sm text-mist underline underline-offset-4 hover:text-signal">
+          <p className="mt-5 text-sm leading-relaxed text-fg-muted">{site.description}</p>
+          <a href={`mailto:${site.email}`} className="mt-6 inline-block text-sm text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
             {site.email}
           </a>
         </div>
         <FooterColumn title="Services" links={serviceLinks} />
         <FooterColumn title="Company" links={companyLinks} />
       </Container>
-      <div className="border-t border-night-line">
-        <Container className="flex flex-col gap-2 py-6 text-xs text-mist-2 sm:flex-row sm:justify-between">
+      <div className="border-t border-line">
+        <Container className="flex flex-col gap-2 py-6 text-xs text-fg-subtle sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.legalName}. Registered in Sri Lanka.
           </p>
