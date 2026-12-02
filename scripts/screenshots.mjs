@@ -4,7 +4,20 @@ import { chromium } from "playwright";
 const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:3000";
 const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
 
-const routes = ["/", "/services", "/services/mobile-app-development", "/services/ai-and-robotics", "/work", "/work/revive", "/about", "/contact", "/privacy"];
+const routes = [
+  "/",
+  "/services",
+  "/services/mobile-app-development",
+  "/services/full-stack-web-development",
+  "/services/seo",
+  "/services/ui-ux-design",
+  "/services/ai-and-robotics",
+  "/work",
+  "/work/revive",
+  "/about",
+  "/contact",
+  "/privacy",
+];
 
 const failOnMissingLinks = true;
 
