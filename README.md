@@ -32,6 +32,19 @@ npm run dev            # http://localhost:3000
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site, for canonical links, the sitemap and social cards |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Address shown on the site for direct email |
+| `RESEND_API_KEY` | Resend API key for the contact form. Server only |
+| `CONTACT_FROM_EMAIL` | Sender for enquiry emails, on a domain verified in Resend |
+| `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
+
+## Contact form
+
+The form posts to a server action (`src/app/contact/actions.ts`). It validates every field with zod, drops
+submissions that fill the hidden honeypot field, allows five messages per IP address every ten minutes and
+sends the enquiry through Resend with the sender as the reply-to address. Without the three email
+variables the form shows an error that points visitors to the email address instead.
+
+The rate limit is kept in memory, so on serverless hosting it applies per instance. Move it to a shared
+store such as Upstash Redis if spam becomes a problem.
 
 ## Project layout
 

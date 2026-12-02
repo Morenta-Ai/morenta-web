@@ -4,10 +4,19 @@ import { chromium } from "playwright";
 const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:3000";
 const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
 
-const routes = ["/", "/services", "/services/mobile-app-development", "/services/ai-and-robotics", "/work", "/work/revive", "/about"];
+const routes = ["/", "/services", "/services/mobile-app-development", "/services/ai-and-robotics", "/work", "/work/revive", "/about", "/contact", "/privacy"];
 
-// Turn on once every page linked from the site exists.
-const failOnMissingLinks = false;
+const failOnMissingLinks = true;
+
+const interactions = {
+  "/contact": {
+    name: "contact-errors",
+    run: async (page) => {
+      await page.click('form button[type="submit"]');
+      await page.waitForSelector('[role="alert"]');
+    },
+  },
+};
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
@@ -58,6 +67,12 @@ async function capture(browser, route, viewport, missingLinks) {
   await page.waitForTimeout(300);
 
   await page.screenshot({ path: `${outDir}/${viewport.name}-${fileNameFor(route)}.png`, fullPage: true });
+
+  const interaction = interactions[route];
+  if (interaction) {
+    await interaction.run(page);
+    await page.screenshot({ path: `${outDir}/${viewport.name}-${interaction.name}.png`, fullPage: true });
+  }
   await page.close();
   return problems.map((problem) => `${route} (${viewport.name}): ${problem}`);
 }
@@ -83,4 +98,4 @@ if (problems.length > 0) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`Captured ${routes.length * viewports.length} screenshots in ${outDir}/`);
+console.log(`Captured screenshots of ${routes.length} routes in ${outDir}/`);
