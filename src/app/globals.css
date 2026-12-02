@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f6f2;
+  --color-paper-2: #efede6;
+  --color-line: #e2dfd6;
+  --color-line-strong: #c9c5b9;
+  --color-ink: #0e1424;
+  --color-ink-2: #3f4759;
+  --color-ink-3: #5f6678;
+
+  --color-night: #0b1120;
+  --color-night-2: #131b2e;
+  --color-night-line: #243049;
+  --color-mist: #f2f0ea;
+  --color-mist-2: #a6adbd;
+
+  --color-signal: #ff6a2b;
+  --color-signal-hover: #f25a1a;
+  --color-signal-ink: #b4410f;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-card: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-night :focus-visible {
+    outline-color: var(--color-signal);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

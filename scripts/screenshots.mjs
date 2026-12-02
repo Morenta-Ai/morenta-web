@@ -1,0 +1,72 @@
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
+
+const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:3000";
+const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
+
+const routes = ["/"];
+
+// Turn on once every page linked from the site exists.
+const failOnMissingLinks = false;
+
+const viewports = [
+  { name: "desktop", width: 1440, height: 900 },
+  { name: "mobile", width: 390, height: 844 },
+];
+
+/** Turns a route into a file-safe name. */
+function fileNameFor(route) {
+  return route === "/" ? "home" : route.replace(/^\//, "").replaceAll("/", "-");
+}
+
+/** Returns true for same-origin responses that came back 404. */
+function isMissingLink(response) {
+  return response.status() === 404 && response.url().startsWith(baseUrl);
+}
+
+/** Opens one route at one viewport, saves a full-page screenshot and returns problems and missing links. */
+async function capture(browser, route, viewport, missingLinks) {
+  const page = await browser.newPage({ viewport });
+  const problems = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) {
+      problems.push(`console error: ${message.text()}`);
+    }
+  });
+  page.on("response", (response) => {
+    if (isMissingLink(response)) missingLinks.add(new URL(response.url()).pathname);
+  });
+  page.on("pageerror", (error) => problems.push(`page error: ${error.message}`));
+
+  const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
+  if (!response || response.status() >= 400) problems.push(`HTTP ${response?.status() ?? "no response"}`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
+
+  await page.screenshot({ path: `${outDir}/${viewport.name}-${fileNameFor(route)}.png`, fullPage: true });
+  await page.close();
+  return problems.map((problem) => `${route} (${viewport.name}): ${problem}`);
+}
+
+await mkdir(outDir, { recursive: true });
+const browser = await chromium.launch();
+const problems = [];
+const missingLinks = new Set();
+for (const route of routes) {
+  for (const viewport of viewports) {
+    problems.push(...(await capture(browser, route, viewport, missingLinks)));
+  }
+}
+await browser.close();
+
+if (missingLinks.size > 0) {
+  const report = `Links to missing pages: ${[...missingLinks].sort().join(", ")}`;
+  if (failOnMissingLinks) problems.push(report);
+  else console.warn(report);
+}
+
+if (problems.length > 0) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log(`Captured ${routes.length * viewports.length} screenshots in ${outDir}/`);
