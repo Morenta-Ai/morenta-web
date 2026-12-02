@@ -18,6 +18,8 @@ export type Project = {
   sector: string;
   year: string;
   summary: string;
+  challenge: string;
+  approach: string;
   serviceSlugs: string[];
   stack: string[];
   parts: ProjectPart[];
@@ -43,11 +45,15 @@ export const projects: Project[] = [
   {
     slug: "revive",
     name: "Revive",
-    headline: "A textile recycling platform, built as four connected apps",
+    headline: "A textile recycling platform: three apps and the API behind them",
     sector: "Circular economy",
     year: "2026",
     summary:
       "Revive turns old clothes into income. A household books a doorstep pickup, a collector weighs the bag and pays them by the kilogram, and the clothes go on to be recycled or rejuvenated and sold again.",
+    challenge:
+      "Most used clothing is thrown away. Households have no easy way to hand it over and little reason to bother, and collectors spend more of their day finding supply than collecting it. Payment was the hardest part: if people are paid by weight, the weight has to be trusted by everyone.",
+    approach:
+      "We designed the service around the moment of collection. The collector weighs the bag and records it in the app, and that one reading sets the price, pays the customer and appears on the dispatch map. Readings that look wrong are held for review. Behind it, a single API serves all three apps, and automated tests check it against each app's contract on every change.",
     serviceSlugs: ["mobile-app-development", "full-stack-web-development", "ui-ux-design"],
     stack: ["Flutter", "Dart", "Next.js", "TypeScript", "ASP.NET Core", "PostgreSQL", "Vercel"],
     parts: [

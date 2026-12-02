@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:3000";
 const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
 
-const routes = ["/"];
+const routes = ["/", "/services", "/services/mobile-app-development", "/services/ai-and-robotics", "/work", "/work/revive", "/about"];
 
 // Turn on once every page linked from the site exists.
 const failOnMissingLinks = false;
