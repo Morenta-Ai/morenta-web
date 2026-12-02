@@ -13,9 +13,9 @@ export default function Process() {
           intro={<p>The same four stages for a landing page or a platform. Only the length of each one changes.</p>}
         />
 
-        <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto_1fr_auto] lg:gap-x-8 lg:gap-y-0">
           {processStages.map((stage) => (
-            <li key={stage.name} className="relative border-t border-ink pt-6">
+            <li key={stage.name} className="relative border-t border-ink pt-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid">
               <span aria-hidden className="absolute -top-[5px] left-0 size-2.5 bg-signal" />
               <p className="font-mono text-xs text-ink-3">{stage.duration}</p>
               <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">{stage.name}</h3>
