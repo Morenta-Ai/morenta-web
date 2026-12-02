@@ -3,14 +3,19 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import type { Faq } from "@/content/faqs";
 import { site } from "@/content/site";
 
-export default function FaqList({ faqs }: { faqs: Faq[] }) {
+type FaqListProps = {
+  faqs: Faq[];
+  title?: string;
+};
+
+export default function FaqList({ faqs, title = "Before you get in touch" }: FaqListProps) {
   return (
     <section aria-labelledby="faq-heading" className="py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <SectionHeader
           id="faq-heading"
           label="Questions"
-          title="Before you get in touch"
+          title={title}
           intro={
             <p>
               Something else on your mind? Email{" "}
