@@ -19,6 +19,19 @@ function fileNameFor(route) {
   return route === "/" ? "home" : route.replace(/^\//, "").replaceAll("/", "-");
 }
 
+/** Scrolls through the page so lazy images load, then returns to the top. */
+async function loadLazyContent(page) {
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
+}
+
 /** Returns true for same-origin responses that came back 404. */
 function isMissingLink(response) {
   return response.status() === 404 && response.url().startsWith(baseUrl);
@@ -41,7 +54,8 @@ async function capture(browser, route, viewport, missingLinks) {
   const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   if (!response || response.status() >= 400) problems.push(`HTTP ${response?.status() ?? "no response"}`);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(500);
+  await loadLazyContent(page);
+  await page.waitForTimeout(300);
 
   await page.screenshot({ path: `${outDir}/${viewport.name}-${fileNameFor(route)}.png`, fullPage: true });
   await page.close();
