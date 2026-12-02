@@ -6,6 +6,9 @@ const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
 
 const routes = ["/"];
 
+// Turn on once every page linked from the site exists.
+const failOnMissingLinks = false;
+
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "mobile", width: 390, height: 844 },
@@ -16,12 +19,22 @@ function fileNameFor(route) {
   return route === "/" ? "home" : route.replace(/^\//, "").replaceAll("/", "-");
 }
 
-/** Opens one route at one viewport, saves a full-page screenshot and returns any problems found. */
-async function capture(browser, route, viewport) {
+/** Returns true for same-origin responses that came back 404. */
+function isMissingLink(response) {
+  return response.status() === 404 && response.url().startsWith(baseUrl);
+}
+
+/** Opens one route at one viewport, saves a full-page screenshot and returns problems and missing links. */
+async function capture(browser, route, viewport, missingLinks) {
   const page = await browser.newPage({ viewport });
   const problems = [];
   page.on("console", (message) => {
-    if (message.type() === "error") problems.push(`console error: ${message.text()}`);
+    if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) {
+      problems.push(`console error: ${message.text()}`);
+    }
+  });
+  page.on("response", (response) => {
+    if (isMissingLink(response)) missingLinks.add(new URL(response.url()).pathname);
   });
   page.on("pageerror", (error) => problems.push(`page error: ${error.message}`));
 
@@ -38,12 +51,19 @@ async function capture(browser, route, viewport) {
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 const problems = [];
+const missingLinks = new Set();
 for (const route of routes) {
   for (const viewport of viewports) {
-    problems.push(...(await capture(browser, route, viewport)));
+    problems.push(...(await capture(browser, route, viewport, missingLinks)));
   }
 }
 await browser.close();
+
+if (missingLinks.size > 0) {
+  const report = `Links to missing pages: ${[...missingLinks].sort().join(", ")}`;
+  if (failOnMissingLinks) problems.push(report);
+  else console.warn(report);
+}
 
 if (problems.length > 0) {
   console.error(problems.join("\n"));

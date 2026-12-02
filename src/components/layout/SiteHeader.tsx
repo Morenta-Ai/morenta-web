@@ -17,9 +17,11 @@ export default function SiteHeader() {
           <NavLinks items={site.nav} />
         </nav>
         <div className="flex items-center gap-3">
-          <ButtonLink href="/contact" size="sm" surface="night" className="hidden sm:inline-flex">
-            Start a project
-          </ButtonLink>
+          <div className="hidden sm:block">
+            <ButtonLink href="/contact" size="sm" surface="night">
+              Start a project
+            </ButtonLink>
+          </div>
           <MobileNav items={site.nav} />
         </div>
       </Container>

@@ -8,13 +8,13 @@ import HeroShowcase from "./HeroShowcase";
 export default function Hero() {
   return (
     <section className="on-night bg-night text-mist">
-      <Container className="grid items-center gap-14 pb-16 pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:pb-24 lg:pt-20">
+      <Container className="grid items-center gap-14 pb-16 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-24 lg:pt-20">
         <div>
           <p className="flex items-center gap-2.5 font-mono text-xs text-mist-2">
             <span aria-hidden className="size-2 bg-signal" />
             Software studio in {site.location}
           </p>
-          <h1 className="mt-6 text-[clamp(2.5rem,6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          <h1 className="mt-6 text-[clamp(2.5rem,4.6vw,4.1rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
             We build the apps and platforms your business runs on.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist-2">
