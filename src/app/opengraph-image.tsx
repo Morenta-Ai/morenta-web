@@ -35,9 +35,7 @@ export default function OpenGraphImage() {
           <span style={{ fontSize: 44, fontWeight: 600, letterSpacing: -1 }}>morenta</span>
         </div>
         <div style={{ display: "flex", fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, maxWidth: 940 }}>
-          <span>
-            We build the apps and platforms your business runs on<span style={{ color: "#ff6a2b" }}>.</span>
-          </span>
+          We build the apps and platforms your business runs on.
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#a7a7ad" }}>
           Mobile apps · Web platforms · SEO · UI/UX design · AI and robotics
