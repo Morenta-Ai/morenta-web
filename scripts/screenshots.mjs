@@ -29,7 +29,7 @@ async function loadLazyContent(page) {
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
 }
 
 /** Returns true for same-origin responses that came back 404. */
