@@ -1,9 +1,3 @@
-export type TeamMember = {
-  name: string;
-  role: string;
-  photo?: { src: string; width: number; height: number };
-};
-
 export type CompanyFact = {
   label: string;
   value: string;
@@ -23,9 +17,4 @@ export const about = {
     { label: "Clients in", value: "Sri Lanka and abroad" },
     { label: "Focus", value: "Mobile, web and AI" },
   ] satisfies CompanyFact[],
-  team: [
-    { name: "Team member", role: "Co-founder" },
-    { name: "Team member", role: "Co-founder" },
-    { name: "Team member", role: "Co-founder" },
-  ] satisfies TeamMember[],
 };

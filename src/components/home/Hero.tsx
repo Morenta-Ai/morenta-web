@@ -21,10 +21,10 @@ export default function Hero() {
             the first workshop to launch, and stays on for what comes after.
           </p>
           <div className="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
-            <ButtonLink href="/contact" withArrow>
+            <ButtonLink href="/#contact" withArrow>
               Start a project
             </ButtonLink>
-            <ButtonLink href="/work" variant="secondary">
+            <ButtonLink href="/#work" variant="secondary">
               See our work
             </ButtonLink>
           </div>

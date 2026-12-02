@@ -16,4 +16,5 @@
 - One phase or one concern per pull request. Branch from `main`.
 - CI runs lint, type checks, a production build and screenshots of every route at desktop and mobile width.
   Download the `screenshots` artifact from the run to review the pages.
-- Add any new route to the list in `scripts/screenshots.mjs`.
+- The site is one page. Add a new section to `src/app/page.tsx` with an `id`, and add it to `site.nav` if it
+  should be in the menu. Add any new route to the list in `scripts/screenshots.mjs`.

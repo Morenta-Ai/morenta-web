@@ -12,9 +12,10 @@ export const site = {
   location: "Colombo, Sri Lanka",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@morenta.lk",
   nav: [
-    { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
+    { label: "Services", href: "/#services" },
+    { label: "Work", href: "/#work" },
     { label: "Process", href: "/#process" },
-    { label: "About", href: "/about" },
+    { label: "About", href: "/#about" },
+    { label: "FAQ", href: "/#faq" },
   ] satisfies NavItem[],
 };

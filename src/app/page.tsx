@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ClosingCta from "@/components/home/ClosingCta";
-import Commitments from "@/components/home/Commitments";
+import AboutSection from "@/components/home/AboutSection";
+import ContactSection from "@/components/home/ContactSection";
 import FaqList from "@/components/home/FaqList";
 import FeaturedWork from "@/components/home/FeaturedWork";
 import Hero from "@/components/home/Hero";
@@ -27,9 +27,9 @@ export default function HomePage() {
       <FeaturedWork project={featuredProject} />
       <Partners partners={partners} />
       <Process />
-      <Commitments />
+      <AboutSection />
       <FaqList faqs={faqs} />
-      <ClosingCta />
+      <ContactSection />
     </>
   );
 }

@@ -12,7 +12,7 @@ export default function NotFound() {
         <ButtonLink href="/" withArrow>
           Go to the home page
         </ButtonLink>
-        <ButtonLink href="/contact" variant="secondary">
+        <ButtonLink href="/#contact" variant="secondary">
           Contact us
         </ButtonLink>
       </div>

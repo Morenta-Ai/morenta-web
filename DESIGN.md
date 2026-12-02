@@ -42,10 +42,11 @@ Why these colours:
 
 ## 3. Layout
 
-- The header is a floating bar. Every page opens with a dark header section that has a soft static spotlight and
-  a dot grid fading out from the top.
-- Process and commitments sit on an inverted light band in the middle of the home page, which breaks up the
-  dark and gives the page a rhythm.
+- The site is a single page. The nav scrolls to each section (services, work, process, about, FAQ, contact)
+  and highlights the one in view. Only the privacy notice has its own route.
+- The header is a floating bar. The hero has a soft static spotlight and a dot grid fading out from the top.
+- Process and about sit on an inverted light band in the middle of the page, which breaks up the dark and gives
+  the page a rhythm.
 - Sections are separated by rules and space, not by wrapping everything in cards. A card is used only when
   its content is one object (a project, a person, the closing call to action).
 - Radius is `rounded-lg` for controls and `rounded-card` (12px) for panels. No pill buttons.
