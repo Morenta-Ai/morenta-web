@@ -17,6 +17,7 @@ const routes = [
   "/about",
   "/contact",
   "/privacy",
+  "/opengraph-image",
 ];
 
 const failOnMissingLinks = true;
