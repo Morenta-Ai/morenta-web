@@ -25,8 +25,10 @@ async function capture(browser, route, viewport) {
   });
   page.on("pageerror", (error) => problems.push(`page error: ${error.message}`));
 
-  const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+  const response = await page.goto(`${baseUrl}${route}`, { waitUntil: "load" });
   if (!response || response.status() >= 400) problems.push(`HTTP ${response?.status() ?? "no response"}`);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(500);
 
   await page.screenshot({ path: `${outDir}/${viewport.name}-${fileNameFor(route)}.png`, fullPage: true });
   await page.close();
