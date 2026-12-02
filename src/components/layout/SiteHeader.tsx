@@ -19,7 +19,7 @@ export default function SiteHeader() {
           </nav>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
-              <ButtonLink href="/contact" size="sm">
+              <ButtonLink href="/#contact" size="sm">
                 Start a project
               </ButtonLink>
             </div>

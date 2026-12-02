@@ -49,7 +49,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href="/#contact"
             onClick={close}
             className="mt-4 flex h-12 items-center justify-center rounded-lg bg-accent font-medium text-on-accent"
           >

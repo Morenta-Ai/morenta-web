@@ -38,7 +38,7 @@ npm run dev            # http://localhost:3000
 
 ## Contact form
 
-The form posts to a server action (`src/app/contact/actions.ts`). It validates every field with zod, drops
+The form posts to a server action (`src/lib/contact/actions.ts`). It validates every field with zod, drops
 submissions that fill the hidden honeypot field, allows five messages per IP address every ten minutes and
 sends the enquiry through Resend with the sender as the reply-to address. Without the three email
 variables the form shows an error that points visitors to the email address instead.

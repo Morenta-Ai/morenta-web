@@ -27,8 +27,8 @@ export default function HeroShowcase() {
       </div>
       <figcaption className="mx-auto mt-2 flex max-w-[34rem] items-center justify-between gap-4 border-t border-line pt-4 font-mono text-xs text-fg-subtle">
         <span>Revive: customer and collector apps, built by Morenta</span>
-        <Link href="/work/revive" className="inline-flex shrink-0 items-center gap-1 text-fg hover:text-accent-fg">
-          Case study
+        <Link href="/#work" className="inline-flex shrink-0 items-center gap-1 text-fg hover:text-accent-fg">
+          See the project
           <ArrowIcon className="size-3.5" />
         </Link>
       </figcaption>

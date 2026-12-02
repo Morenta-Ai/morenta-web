@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { submitContact } from "@/app/contact/actions";
+import { submitContact } from "@/lib/contact/actions";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import { serviceOptions, timelineOptions } from "@/lib/contact/options";
 import type { ContactField, ContactState } from "@/lib/contact/schema";

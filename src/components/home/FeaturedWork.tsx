@@ -1,25 +1,22 @@
-import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
+import TagList from "@/components/ui/TagList";
 import PhoneGallery from "@/components/work/PhoneGallery";
 import type { Project } from "@/content/projects";
 
 export default function FeaturedWork({ project }: { project: Project }) {
   return (
-    <section aria-label="Featured work" className="border-y border-line bg-raised py-24 lg:py-32">
+    <section id="work" aria-labelledby="work-heading" className="border-y border-line bg-raised py-24 lg:py-32">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div>
             <SectionHeader
-              label={`Featured work  /  ${project.name}`}
+              id="work-heading"
+              label={`Work  /  ${project.name}`}
               title={project.headline}
               intro={<p>{project.summary}</p>}
             />
-            <div className="mt-9">
-              <ButtonLink href={`/work/${project.slug}`} withArrow>
-                Read the case study
-              </ButtonLink>
-            </div>
+            <TagList items={project.stack} className="mt-8" />
           </div>
 
           <dl className="grid content-start gap-px self-end overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
