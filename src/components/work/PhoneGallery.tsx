@@ -24,7 +24,7 @@ export default function PhoneGallery({ images, columns = 4, className }: PhoneGa
             width={image.width}
             height={image.height}
             sizes="(min-width: 640px) 22vw, 45vw"
-            className="mx-auto w-full max-w-[260px] drop-shadow-[0_20px_28px_rgba(0,0,0,0.35)]"
+            className="mx-auto w-full max-w-[260px] drop-shadow-[0_24px_32px_rgba(0,0,0,0.45)]"
           />
         </li>
       ))}

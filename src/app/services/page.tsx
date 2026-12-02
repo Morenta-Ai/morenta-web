@@ -33,23 +33,23 @@ export default function ServicesPage() {
         }
       />
 
-      <Container className="py-20 lg:py-28">
+      <Container className="py-24 lg:py-32">
         <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2">
           {services.map((service, index) => (
-            <li key={service.slug} className={cx("bg-paper", isLoneLastItem(index, services.length) && "md:col-span-2")}>
-              <Link href={`/services/${service.slug}`} className="group flex h-full flex-col p-8 transition-colors hover:bg-paper-2 lg:p-10">
-                <span className="font-mono text-xs text-ink-3">{String(index + 1).padStart(2, "0")}</span>
+            <li key={service.slug} className={cx("bg-canvas", isLoneLastItem(index, services.length) && "md:col-span-2")}>
+              <Link href={`/services/${service.slug}`} className="group flex h-full flex-col p-8 transition-colors hover:bg-raised lg:p-10">
+                <span className="font-mono text-xs text-fg-subtle">{String(index + 1).padStart(2, "0")}</span>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight">{service.title}</h2>
-                <p className="mt-4 leading-relaxed text-ink-2">{service.intro}</p>
+                <p className="mt-4 leading-relaxed text-fg-muted">{service.intro}</p>
                 <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                   {service.offerings.map((offering) => (
-                    <li key={offering.title} className="flex items-baseline gap-2 text-sm text-ink">
-                      <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] bg-signal" />
+                    <li key={offering.title} className="flex items-baseline gap-2 text-sm text-fg">
+                      <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-accent" />
                       {offering.title}
                     </li>
                   ))}
                 </ul>
-                <span className="mt-8 inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-signal-ink md:mt-auto">
+                <span className="mt-8 inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-accent-fg md:mt-auto">
                   More on {service.shortTitle}
                   <ArrowIcon className="transition-transform group-hover:translate-x-0.5" />
                 </span>

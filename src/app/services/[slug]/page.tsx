@@ -37,29 +37,29 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <PageHeader label={`Services  /  ${service.shortTitle}`} title={service.title} intro={<p>{service.intro}</p>}>
-        <TagList items={service.deliverables} surface="night" className="mt-8" />
+        <TagList items={service.deliverables} className="mt-8" />
       </PageHeader>
 
-      <section aria-labelledby="offerings-heading" className="py-20 lg:py-28">
+      <section aria-labelledby="offerings-heading" className="py-24 lg:py-32">
         <Container>
           <SectionHeader id="offerings-heading" label="What we do" title="What is included" />
           <ul className="mt-12 grid gap-x-12 border-t border-line md:grid-cols-2">
             {service.offerings.map((offering) => (
               <li key={offering.title} className="border-b border-line py-8">
                 <h3 className="text-2xl font-semibold tracking-tight">{offering.title}</h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-ink-2">{offering.description}</p>
+                <p className="mt-3 max-w-lg leading-relaxed text-fg-muted">{offering.description}</p>
               </li>
             ))}
           </ul>
           <div className="mt-14 grid gap-4 lg:grid-cols-[14rem_1fr] lg:items-baseline">
-            <h3 className="font-mono text-xs text-ink-3">Tools we use</h3>
+            <h3 className="font-mono text-xs text-fg-subtle">Tools we use</h3>
             <TagList items={service.stack} />
           </div>
         </Container>
       </section>
 
       {relatedProjects.length > 0 && (
-        <section aria-labelledby="related-heading" className="bg-paper-2 py-20 lg:py-28">
+        <section aria-labelledby="related-heading" className="theme-light bg-canvas py-24 text-fg lg:py-32">
           <Container>
             <SectionHeader id="related-heading" label="Related work" title="Where we have done this before" />
             <ul className="mt-12 grid gap-8">

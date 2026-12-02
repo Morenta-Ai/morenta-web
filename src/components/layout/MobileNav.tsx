@@ -25,7 +25,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-10 items-center justify-center rounded-md border border-night-line text-mist"
+        className="inline-flex size-10 items-center justify-center rounded-lg border border-line text-fg"
       >
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -37,12 +37,12 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="absolute inset-x-0 top-full border-b border-night-line bg-night px-4 pb-6 pt-2"
+          className="absolute inset-x-0 top-full mt-2 rounded-xl border border-line bg-raised px-4 pb-5 pt-1"
         >
           <ul>
             {items.map((item) => (
-              <li key={item.href} className="border-b border-night-line">
-                <Link href={item.href} onClick={close} className="block py-4 font-display text-xl text-mist">
+              <li key={item.href} className="border-b border-line last:border-0">
+                <Link href={item.href} onClick={close} className="block py-4 font-display text-xl text-fg">
                   {item.label}
                 </Link>
               </li>
@@ -51,7 +51,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
           <Link
             href="/contact"
             onClick={close}
-            className="mt-6 flex h-12 items-center justify-center rounded-md bg-signal font-medium text-night"
+            className="mt-4 flex h-12 items-center justify-center rounded-lg bg-accent font-medium text-on-accent"
           >
             Start a project
           </Link>
