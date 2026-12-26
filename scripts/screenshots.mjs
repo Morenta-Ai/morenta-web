@@ -4,7 +4,14 @@ import { chromium } from "playwright";
 const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:3000";
 const outDir = process.env.SCREENSHOT_DIR ?? "screenshots";
 
-const routes = ["/", "/privacy", "/revive-fashion/privacy", "/revive-fashion/delete-account", "/opengraph-image"];
+const routes = [
+  "/",
+  "/privacy",
+  "/revive-fashion/privacy",
+  "/revive-fashion/terms",
+  "/revive-fashion/delete-account",
+  "/opengraph-image",
+];
 
 const failOnMissingLinks = true;
 
