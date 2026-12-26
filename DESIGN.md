@@ -43,7 +43,8 @@ Why these colours:
 ## 3. Layout
 
 - The site is a single page. The nav scrolls to each section (services, work, process, about, FAQ, contact)
-  and highlights the one in view. Only the privacy notice has its own route.
+  and highlights the one in view. Only legal pages have their own routes: the privacy notice, and the privacy
+  policy and account deletion page for the Revive Fashion app.
 - The header is a floating bar. The hero has a soft static spotlight and a dot grid fading out from the top.
 - Process and about sit on an inverted light band in the middle of the page, which breaks up the dark and gives
   the page a rhythm.
