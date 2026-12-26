@@ -6,6 +6,7 @@ export const reviveFashion = {
   collectorName: "Revive Collector",
   policyUpdated: "26 December 2026",
   privacyPath: "/revive-fashion/privacy",
+  termsPath: "/revive-fashion/terms",
   deleteAccountPath: "/revive-fashion/delete-account",
 };
 
@@ -40,7 +41,7 @@ export const privacySections: PolicySection[] = [
       "Collectors see a pickup's address, map pin, notes and the customer's first name before they accept it. The collector who accepts it also sees the customer's full name and phone number.",
       "Customers see the name, phone number, vehicle and distance of the collector assigned to them.",
       "Our staff see what they need to run the service.",
-      "Service providers handle data for us: Vercel (hosting), Neon (database), notify.lk (sign-in codes by SMS) and Google (maps, address lookup and notifications). Some of them store data outside Sri Lanka.",
+      "Service providers handle data for us: Vercel (hosting), Neon (database), notify.lk (sign-in codes by SMS), OpenFreeMap (map images) and Google (address lookup and notifications). Some of them store data outside Sri Lanka.",
       "Authorities see information only when the law requires it.",
     ],
   },
@@ -66,6 +67,75 @@ export const privacySections: PolicySection[] = [
   },
 ];
 
+export const termsSections: PolicySection[] = [
+  {
+    heading: "Your account",
+    points: [
+      "You must be 18 or over to use the app.",
+      "Give us your real name and a mobile number that belongs to you, and keep them up to date.",
+      "Never share your sign-in code. You are responsible for what is done through your account.",
+    ],
+  },
+  {
+    heading: "Booking a pickup",
+    points: [
+      "You tell us roughly how much you have, choose three dates and pin your address. The app shows the smallest amount we can collect.",
+      "A booking is a request. It is confirmed once a collector is assigned, and the app shows you the date.",
+      "We may not have a collector in your area or on your dates. If we have to cancel, we will tell you.",
+      "You can cancel free of charge in the app until the collector is on the way.",
+      "Someone aged 18 or over must be at the address to hand over the clothes. Arrival times are estimates.",
+    ],
+  },
+  {
+    heading: "What you can give",
+    points: [
+      "We take clothes and household textiles, even torn or stained.",
+      "Only give items that are yours, or that the owner has agreed to give away.",
+      "Check pockets and bags first. We may not be able to return anything left inside.",
+      "The collector can refuse items that are wet, are not textiles or are unsafe to handle.",
+    ],
+  },
+  {
+    heading: "Weighing and payment",
+    points: [
+      "The collector weighs your clothes at your door, in front of you.",
+      "Your payment is that weight multiplied by the rate per kilo shown in the app when you booked. The weight you gave when booking is only an estimate.",
+      "The collector pays you in cash at your door, after weighing.",
+      "Check the weight and the cash before the collector leaves. If something looks wrong, tell the collector or write to us.",
+      "Earnings in the app are a record of your pickups. They are not a balance you can withdraw.",
+    ],
+  },
+  {
+    heading: "After collection",
+    body: "Once you have been paid, the clothes belong to us and we can't return them. We sort them, then refresh, repair or redesign them to be resold or donated.",
+  },
+  {
+    heading: "Shop",
+    body: "The shop is not open for orders yet. Before it opens, we will add the rules for prices, delivery, returns and refunds to this page.",
+  },
+  {
+    heading: "Fair use",
+    body: "Treat collectors and staff with respect. Don't make false bookings, use someone else's account, or try to damage or get around the app's security. We may suspend an account that does any of this.",
+  },
+  {
+    heading: "Our responsibility",
+    points: [
+      "We work to keep the app running, but it may sometimes be unavailable or contain mistakes.",
+      "Impact figures, such as CO₂ saved, are estimates.",
+      "As far as the law allows, we are not responsible for losses that neither of us could reasonably have expected.",
+      "Nothing in these terms takes away rights you have under the law of Sri Lanka.",
+    ],
+  },
+  {
+    heading: "Leaving",
+    body: "You can stop using the app and delete your account at any time. We still owe you for any clothes we have collected and not yet paid for.",
+  },
+  {
+    heading: "Changes and contact",
+    body: `We post changes to these terms on this page. The law of Sri Lanka applies, and its courts settle any dispute we can't resolve together. ${site.legalName}, ${site.location}, runs the app. Send questions to ${site.email}.`,
+  },
+];
+
 export const deleteAccountSections: PolicySection[] = [
   {
     heading: "In the app",
@@ -81,7 +151,7 @@ export const deleteAccountSections: PolicySection[] = [
   },
   {
     heading: "Before you start",
-    body: `Finish or cancel any open pickups first. If your wallet still holds money, write to ${site.email} so we can settle it and close the account.`,
+    body: `Finish or cancel any open pickups first. If you are still waiting for a payment, write to ${site.email} before you delete your account, as we can't reach you afterwards.`,
   },
   {
     heading: "What we delete",
