@@ -10,7 +10,7 @@ export const site = {
   description:
     "Morenta is a software studio in Colombo, Sri Lanka. We design, build and maintain mobile apps, web platforms and AI systems for companies in Sri Lanka and abroad.",
   location: "Colombo, Sri Lanka",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@morenta.lk",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "morentapvtltd@gmail.com",
   nav: [
     { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Container from "@/components/ui/Container";
+import PolicySections from "@/components/legal/PolicySections";
 import PageHeader from "@/components/ui/PageHeader";
 import { site } from "@/content/site";
 
@@ -36,16 +36,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader label="Legal" title="Privacy notice" intro={<p>Last updated 2 December 2026.</p>} />
-      <Container className="py-16 lg:py-24">
-        <div className="max-w-3xl border-t border-line">
-          {sections.map((section) => (
-            <section key={section.heading} className="grid gap-3 border-b border-line py-8 md:grid-cols-[12rem_1fr] md:gap-10">
-              <h2 className="font-display text-lg font-semibold tracking-tight">{section.heading}</h2>
-              <p className="leading-relaxed text-fg-muted">{section.body}</p>
-            </section>
-          ))}
-        </div>
-      </Container>
+      <PolicySections sections={sections} />
     </>
   );
 }
