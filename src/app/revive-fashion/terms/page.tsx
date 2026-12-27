@@ -20,7 +20,7 @@ export default function ReviveFashionTermsPage() {
         intro={
           <p>
             These terms are an agreement between you and {site.legalName} for using the {reviveFashion.name} app. Last
-            updated {reviveFashion.policyUpdated}. Our{" "}
+            updated {reviveFashion.termsUpdated}. Our{" "}
             <Link href={reviveFashion.privacyPath} className="text-accent-fg underline underline-offset-4">
               privacy policy
             </Link>{" "}

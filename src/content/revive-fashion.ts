@@ -4,7 +4,8 @@ import { site } from "@/content/site";
 export const reviveFashion = {
   name: "Revive Fashion",
   collectorName: "Revive Collector",
-  policyUpdated: "26 December 2026",
+  policyUpdated: "27 December 2026",
+  termsUpdated: "26 December 2026",
   privacyPath: "/revive-fashion/privacy",
   termsPath: "/revive-fashion/terms",
   deleteAccountPath: "/revive-fashion/delete-account",
@@ -27,7 +28,7 @@ export const privacySections: PolicySection[] = [
     heading: "What collectors give us",
     points: [
       "Name, mobile number, collector ID, vehicle details and records of jobs, deliveries and earnings.",
-      "Location, while they are online and using the app, to show nearby pickups and tell customers how far away they are.",
+      "Location, while they are online and using the app, to show nearby pickups and, on the way to a customer, to show that customer where they are and how far away.",
       "Photos they take during a collection.",
     ],
   },
@@ -39,7 +40,7 @@ export const privacySections: PolicySection[] = [
     heading: "Who can see it",
     points: [
       "Collectors see a pickup's address, map pin, notes and the customer's first name before they accept it. The collector who accepts it also sees the customer's full name and phone number.",
-      "Customers see the name, phone number, vehicle and distance of the collector assigned to them.",
+      "Customers see the name, phone number and vehicle of the collector assigned to them. While that collector is on the way, they also see the collector's position on a map and how far away they are.",
       "Our staff see what they need to run the service.",
       "Service providers handle data for us: Vercel (hosting), Neon (database), notify.lk (sign-in codes by SMS), OpenFreeMap (map images) and Google (address lookup and notifications). Some of them store data outside Sri Lanka.",
       "Authorities see information only when the law requires it.",
